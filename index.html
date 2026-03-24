@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Amy">
+<title>Loving Amy Well</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6f0;--card:#fdf9f4;--border:rgba(44,33,24,.1);--ink:#2c2118;--muted:#8c7a66;--light:#b8a898;--amber:#c17f5a;--green:#6b8f71;--purple:#8a7b9e;--red:#b85c50;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Georgia',serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+button{cursor:pointer;}
+
+.hdr{background:var(--card);border-bottom:1px solid var(--border);padding:18px 20px 12px;position:sticky;top:0;z-index:100;}
+.hdr-eye{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:3px;}
+.hdr-title{font-size:21px;font-style:italic;font-weight:300;}
+.hdr-meta{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:4px;}
+
+.nav{display:flex;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto;padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav-btn{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:11px 11px;border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;}
+.nav-btn.active{color:var(--ink);border-bottom-color:var(--amber);}
+
+.page{padding:18px 20px 80px;max-width:660px;display:none;}
+.page.active{display:block;}
+
+.progress-wrap{display:flex;align-items:center;gap:12px;padding:13px 15px;background:rgba(255,255,255,.6);border:1px solid var(--border);border-radius:10px;margin-bottom:18px;}
+.pct-big{font-family:'DM Sans',sans-serif;font-size:30px;font-weight:700;color:var(--amber);line-height:1;}
+.pct-lbl{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:2px;}
+.bar-track{flex:1;height:4px;background:rgba(44,33,24,.08);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--purple));border-radius:2px;transition:width .3s;}
+
+.mini-bars{display:flex;gap:4px;margin-bottom:18px;align-items:flex-end;}
+.mbc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.mbw{width:100%;height:28px;background:rgba(44,33,24,.06);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden;}
+.mbf{width:100%;border-radius:3px;}
+.mbl{font-family:'DM Sans',sans-serif;font-size:8px;color:var(--muted);}
+.mbc.today .mbl{color:var(--amber);font-weight:600;}
+
+.sec-grp{margin-bottom:20px;}
+.sec-hdr{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.sec-icon{font-size:12px;}
+.sec-name{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;}
+.sec-opt{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--light);}
+
+.habit{display:flex;align-items:center;gap:11px;padding:10px 12px;background:rgba(255,255,255,.6);border:1px solid rgba(44,33,24,.07);border-radius:8px;margin-bottom:4px;transition:all .15s;user-select:none;}
+.habit.done{background:rgba(255,255,255,.85);border-color:rgba(193,127,90,.3);}
+.chk{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(44,33,24,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.chk.done{background:var(--amber);border-color:var(--amber);}
+.chk-mark{color:#fff;font-size:10px;font-weight:700;}
+.hab-lbl{font-family:'DM Sans',sans-serif;font-size:13px;color:#3a2c20;line-height:1.4;}
+.hab-lbl.done{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(154,128,112,.4);}
+
+.note-lbl{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.note-inp{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(44,33,24,.1);border-radius:10px;padding:12px 13px;font-family:'Lora',serif;font-style:italic;font-size:13px;color:var(--ink);resize:none;outline:none;line-height:1.6;}
+.note-inp:focus{border-color:rgba(193,127,90,.4);}
+.note-inp::placeholder{color:var(--light);}
+
+.quote{margin-top:20px;padding:15px 17px;border-left:3px solid var(--amber);background:rgba(193,127,90,.05);border-radius:0 8px 8px 0;}
+.quote-t{font-family:'Lora',serif;font-style:italic;font-size:13px;line-height:1.7;color:#6b5040;}
+
+.pg-title{font-size:19px;font-style:italic;margin-bottom:14px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.pill{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:20px;border:1.5px solid rgba(44,33,24,.15);background:transparent;color:var(--muted);}
+.pill.on{border-color:var(--amber);background:rgba(193,127,90,.1);color:var(--amber);}
+
+.inp-row{display:flex;gap:7px;align-items:flex-start;margin-bottom:16px;}
+.inp-col{display:flex;flex-direction:column;gap:5px;flex:1;}
+.inp{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;padding:9px 11px;border:1px solid rgba(44,33,24,.15);border-radius:6px;background:var(--card);color:var(--ink);outline:none;width:100%;}
+.inp:focus{border-color:rgba(193,127,90,.4);}
+.add-btn{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;height:38px;color:#fff;border:none;border-radius:6px;white-space:nowrap;}
+
+.item{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:2px;}
+.item-chk{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;margin-top:1px;border:1.5px solid rgba(44,33,24,.2);background:transparent;color:transparent;transition:all .2s;}
+.item-chk.done{color:#fff;}
+.item-body{flex:1;min-width:0;}
+.item-txt{font-size:13px;color:var(--ink);line-height:1.45;}
+.item-txt.done{text-decoration:line-through;color:var(--muted);}
+.item-nt{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);font-style:italic;margin-top:2px;}
+.item-tag{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:12px;margin-top:3px;display:inline-block;}
+.del{background:none;border:none;font-size:15px;color:var(--muted);opacity:.15;padding:0 1px;line-height:1;flex-shrink:0;}
+.del:active{opacity:.5;}
+
+.empty{text-align:center;padding:34px 14px;color:var(--muted);font-style:italic;font-size:15px;}
+
+.card{background:var(--card);border:1px solid rgba(44,33,24,.08);border-radius:8px;padding:15px 17px;margin-bottom:11px;}
+.card-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:11px;display:flex;align-items:center;gap:7px;}
+.card-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.pt{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start;}
+.pt-dot{width:4px;height:4px;border-radius:50%;margin-top:7px;flex-shrink:0;}
+.pt-txt{font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.65;color:#3a2c20;}
+
+.coll{background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:7px;overflow:hidden;}
+.coll-h{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;cursor:pointer;}
+.coll-meta{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px;}
+.coll-sit{font-size:13px;color:var(--ink);line-height:1.4;}
+.coll-date{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);margin-top:2px;}
+.coll-body{padding:0 12px 12px;border-top:1px solid var(--border);display:none;}
+.coll-body.open{display:block;}
+.md p{margin:0 0 8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;line-height:1.65;color:var(--ink);}
+.md strong{font-weight:600;}
+
+.stream{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:13px;margin-bottom:14px;display:none;}
+.thinking{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);font-style:italic;}
+.cur{display:inline-block;width:7px;height:13px;background:currentColor;opacity:.6;animation:bl 1s infinite;vertical-align:middle;margin-left:1px;}
+@keyframes bl{0%,100%{opacity:.15}50%{opacity:.8}}
+
+.hist-item{display:flex;align-items:center;padding:9px 12px;background:rgba(255,255,255,.55);border:1px solid rgba(44,33,24,.07);border-radius:7px;margin-bottom:5px;}
+.hist-date{font-family:'DM Sans',sans-serif;font-size:12px;color:#5a4535;min-width:88px;}
+.hist-bar{flex:1;height:4px;background:rgba(44,33,24,.08);border-radius:2px;margin:0 11px;overflow:hidden;}
+.hist-fill{height:100%;border-radius:2px;}
+.hist-score{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--amber);}
+
+.prof-entry{padding:12px 13px;background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:5px;display:flex;align-items:flex-start;gap:9px;}
+.dim-tag{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:12px;margin-top:4px;display:inline-block;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-eye">For Ed · Every Day</div>
+  <div class="hdr-title">Loving Amy Well</div>
+  <div class="hdr-meta" id="hdr-meta">&nbsp;</div>
+</div>
+<div id="save-toast" style="display:none;position:fixed;bottom:20px;right:20px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(107,143,113,.92);color:#fff;padding:7px 14px;border-radius:20px;z-index:999;pointer-events:none;transition:opacity .4s;">Saved</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="go('today')">Today</button>
+  <button class="nav-btn" onclick="go('history')">History</button>
+  <button class="nav-btn" onclick="go('dreams')">Her Dreams</button>
+  <button class="nav-btn" onclick="go('profile')">Inner World</button>
+  <button class="nav-btn" onclick="go('intimacy')">Intimacy</button>
+  <button class="nav-btn" onclick="go('council')">Council</button>
+  <button class="nav-btn" onclick="go('guide')">Guide</button>
+</div>
+
+<div class="page active" id="pg-today">
+  <div style="font-size:15px;font-style:italic;color:var(--muted);margin-bottom:14px;" id="date-lbl"></div>
+  <div class="progress-wrap">
+    <div><div class="pct-big" id="pct-n">0%</div><div class="pct-lbl" id="pct-l">0 of 10 done</div></div>
+    <div class="bar-track"><div class="bar-fill" id="main-bar" style="width:0%"></div></div>
+  </div>
+  <div class="mini-bars" id="mini-bars"></div>
+  <div id="habit-secs"></div>
+  <div style="margin-top:6px;">
+    <div class="note-lbl">Today's note</div>
+    <textarea class="note-inp" id="today-note" rows="3" placeholder="She seemed lighter today…" oninput="saveNote(this.value)"></textarea>
+  </div>
+  <div class="quote"><div class="quote-t">"She is watching the baseline, not the highlights. Small, consistent gestures rebuild trust faster than grand gestures. Don't announce the change — be it."</div></div>
+</div>
+
+<div class="page" id="pg-history">
+  <div class="pg-title">Last 30 Days</div>
+  <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Green = strong (80%+) · Amber = partial · The pattern is what she feels.</p>
+  <div id="hist-list"></div>
+</div>
+
+<div class="page" id="pg-dreams">
+  <div class="pg-title">Her Dreams & Goals</div>
+  <div class="pill-row" id="dream-pills"></div>
+  <div class="inp-row">
+    <div class="inp-col">
+      <input class="inp" id="dream-txt" placeholder="Add something…" onkeydown="if(event.key==='Enter')addDream()">
+      <input class="inp" id="dream-nt" placeholder="Notes…" style="font-style:italic;font-size:12px" onkeydown="if(event.key==='Enter')addDream()">
+      <select class="inp" id="travel-tag" style="display:none;font-size:12px;width:auto;"><option value="">Tag…</option><option>Solo</option><option>Together</option><option>Family</option><option>Adventure</option><option>Rest</option><option>Culture</option></select>
+    </div>
+    <button class="add-btn" id="dream-add-btn" style="background:#c4674a" onclick="addDream()">Add</button>
+  </div>
+  <div id="dream-list"></div>
+</div>
+
+<div class="page" id="pg-profile">
+  <div class="pg-title">◎ Inner World</div>
+  <div class="inp-row">
+    <div class="inp-col">
+      <input class="inp" id="prof-txt" placeholder="An observation about her inner world…" onkeydown="if(event.key==='Enter')addProfile()">
+      <div style="display:flex;gap:5px;">
+        <input class="inp" id="prof-nt" placeholder="Context…" style="flex:1;font-style:italic;font-size:12px" onkeydown="if(event.key==='Enter')addProfile()">
+        <select class="inp" id="prof-dim" style="flex:0 0 150px;font-size:12px;">
+          <option value="traits">Personality</option><option value="values">Values</option><option value="fears">Fears</option>
+          <option value="patterns">Emotional Patterns</option><option value="communication">Comm Style</option><option value="stress">Stress Triggers</option>
+        </select>
+      </div>
+    </div>
+    <button class="add-btn" style="background:#7b68c8" onclick="addProfile()">Add</button>
+  </div>
+  <div class="pill-row" id="prof-pills"></div>
+  <div id="prof-list"></div>
+</div>
+
+<div class="page" id="pg-intimacy">
+  <div class="pg-title">♡ Intimacy · Empathy · Awareness</div>
+  <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6;">How Amy thinks, what she needs, what brings her close — and what creates distance.</p>
+  <div class="pill-row" id="int-dim-pills"></div>
+  <div id="int-hint" style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);font-style:italic;margin-bottom:11px;"></div>
+  <div style="display:flex;gap:5px;margin-bottom:12px;">
+    <button class="pill on" id="int-free-btn" onclick="setIntMode('free')">Free observation</button>
+    <button class="pill" id="int-ai-btn" onclick="setIntMode('ai')">✦ AI insight</button>
+  </div>
+  <div class="inp-row">
+    <div class="inp-col">
+      <textarea class="inp" id="int-obs" rows="3" placeholder="Describe what you've noticed…" style="resize:vertical;line-height:1.55;"></textarea>
+      <input class="inp" id="int-nt" placeholder="Context, when this happened…" style="font-style:italic;font-size:12px">
+    </div>
+    <button class="add-btn" id="int-btn" style="background:#a0536a;height:auto;padding:10px 12px;" onclick="submitInt()">Add</button>
+  </div>
+  <div class="stream" id="int-stream"></div>
+  <div class="pill-row" id="int-filter-pills"></div>
+  <div id="int-list"></div>
+</div>
+
+<div class="page" id="pg-council">
+  <div class="pg-title">⚖ Marriage Council</div>
+  <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Direct. Dual-perspective. No padding. Bring the situation — get clarity and a next move.</p>
+  <div class="pill-row" id="council-type-pills"></div>
+  <div class="inp-row" style="align-items:flex-end;">
+    <textarea class="inp" id="council-sit" rows="4" placeholder="Describe the situation…" style="resize:vertical;line-height:1.55;"></textarea>
+    <button class="add-btn" id="council-btn" style="background:#3d7068;height:auto;padding:10px 14px;" onclick="submitCouncil()">Bring it</button>
+  </div>
+  <div class="stream" id="council-stream"></div>
+  <div id="council-list"></div>
+</div>
+
+<div class="page" id="pg-guide">
+  <div class="pg-title">How to Love Amy Well</div>
+  <div class="pill-row" id="guide-pills"></div>
+  <div id="guide-content"></div>
+</div>
+
+<script>
+// ── SAFE STORAGE ──────────────────────────────────────────────────────────────
+// Falls back to in-memory if localStorage is blocked (iOS file:// restriction)
+var MEM = {};
+var storage = {
+  get: function(k){ try{ var v=localStorage.getItem(k); return v; }catch(e){ return MEM[k]||null; } },
+  set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){ MEM[k]=v; } }
+};
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+var HABITS = {
+  morning:[
+    {id:'greet_first',   lbl:'Greeted her before my phone'},
+    {id:'notice_smth',   lbl:'Noticed & said something specific about her'},
+    {id:'fixed_smth',    lbl:'Fixed or handled something before she saw it'},
+  ],
+  day:[
+    {id:'warm_text',     lbl:'Sent one non-logistical, warm text'},
+    {id:'handled_task',  lbl:'Handled a household task proactively'},
+    {id:'checked_in',    lbl:'Checked in — noticed if she seemed off'},
+  ],
+  evening:[
+    {id:'listened',      lbl:'Asked about her day and actually listened (no advice)'},
+    {id:'order',         lbl:'Created calm and order at home'},
+    {id:'phys_close',    lbl:'Physical closeness — non-transactional'},
+    {id:'appreciation',  lbl:'Named one specific thing I love about her'},
+  ],
+  repair:[
+    {id:'no_blame',      lbl:"Didn't blame her or make it her problem"},
+    {id:'repaired',      lbl:"Repaired quickly — didn't let it sit"},
+    {id:'pattern',       lbl:'Acknowledged the pattern, not just the incident'},
+    {id:'curious',       lbl:'Stayed curious, not defensive'},
+  ]
+};
+var HABIT_SECS=[
+  {id:'morning',lbl:'Morning',icon:'◌',color:'#c17f5a'},
+  {id:'day',lbl:'Through the Day',icon:'◎',color:'#6b8f71'},
+  {id:'evening',lbl:'Evening',icon:'◉',color:'#8a7b9e'},
+  {id:'repair',lbl:'Repair (if needed)',icon:'⟳',color:'#b85c50',opt:true},
+];
+var CORE_IDS=HABITS.morning.concat(HABITS.day,HABITS.evening).map(function(h){return h.id;});
+
+var DREAM_CATS=[
+  {id:'todo',   lbl:'Things to Do',  icon:'✦',color:'#c4674a',ph:'Something she wants to do…',  nph:'Any details…'},
+  {id:'travel', lbl:'Places to Travel',icon:'◈',color:'#7a9e7e',ph:'A place she dreams of…',   nph:'When, who with…'},
+  {id:'projects',lbl:'Projects',     icon:'◇',color:'#b8973e',ph:'A project she cares about…', nph:'What would make it happen…'},
+  {id:'growth', lbl:'Personal Growth',icon:'◉',color:'#c98b8b',ph:'Something she wants to grow into…',nph:'Why it matters…'},
+];
+
+var PROF_DIMS=[
+  {id:'traits',lbl:'Personality',color:'#7b68c8'},
+  {id:'values',lbl:'Values',color:'#c4674a'},
+  {id:'fears',lbl:'Fears',color:'#5a8fa3'},
+  {id:'patterns',lbl:'Emotional Patterns',color:'#c98b8b'},
+  {id:'communication',lbl:'Comm Style',color:'#7a9e7e'},
+  {id:'stress',lbl:'Stress Triggers',color:'#b8973e'},
+];
+
+var INT_DIMS=[
+  {id:'love',lbl:'Love Language',color:'#c4674a',icon:'♡',hint:'What fills or drains her — acts, words, touch, time, gifts'},
+  {id:'comm',lbl:'Communication',color:'#5a8fa3',icon:'◌',hint:"How she talks, listens, and signals when something's off"},
+  {id:'closeness',lbl:'What She Needs',color:'#7a9e7e',icon:'◎',hint:'Conditions under which she feels close, seen, loved'},
+  {id:'distance',lbl:'What Creates Distance',color:'#b8973e',icon:'◇',hint:'What shuts her down, makes her pull back, or breeds resentment'},
+];
+
+var COUNCIL_TYPES=[
+  {id:'conflict',lbl:'Conflict',color:'#c4674a'},
+  {id:'misunderstand',lbl:'Misunderstanding',color:'#5a8fa3'},
+  {id:'perspective',lbl:'Perspective Check',color:'#7b68c8'},
+  {id:'leading',lbl:'Leading Well',color:'#7a9e7e'},
+];
+
+var GUIDE=[
+  {id:'languages',lbl:'Love Languages',blocks:[
+    {title:'Quality Time — #1',color:'#c17f5a',pts:['Presence over proximity. Being in the same room while distracted doesn\'t count.','Eye contact, phone down, body toward her. The physical signals of being chosen matter.','She doesn\'t need elaborate. She needs undistracted.']},
+    {title:'Acts of Service — #2',color:'#6b8f71',pts:['Handle things before she asks. Noticing = love.','Anticipate, don\'t wait. "Let me know if you need help" puts the burden back on her.','When she\'s overwhelmed, asking "what do you need?" adds a decision to her load. Just act.','Specifics: kitchen reset, laundry, school bags, dinner handled unexpectedly.']},
+    {title:'Physical Touch — #3',color:'#8a7b9e',pts:['Non-sexual touch is deeply important — a hand on her back, holding her hand, a long hug.','In perimenopause, her nervous system may be more sensitive. Read her, don\'t assume.','Touch that says "I\'m here and I love you" without agenda lands differently.']},
+  ]},
+  {id:'fuels',lbl:'Fuels & Drains',blocks:[
+    {title:'What Fuels Her',color:'#6b8f71',pts:['Feeling seen and appreciated — specifically, not generically','Quiet, uninterrupted time to decompress','Predictability and calm in the home','Chai lattes + lavender — small comforts that say you were thinking of her specifically','Knowing the finances are handled','Physical affection with no pressure attached','Laughter and lightness with you','Feeling like your partner, not your employee']},
+    {title:'What Drains Her',color:'#b85c50',pts:['Feeling like her work is invisible or taken for granted','Surprise work intrusions during family time','Being compared to other moms or wives — she hears "you\'re not enough"','Migraines — especially when unacknowledged','Carrying the mental load alone','Isolation — no close friendships, no adult peer time','Escalation or moral framing during conflict','Feeling like she\'s parenting solo']},
+    {title:'When She Has a Migraine',color:'#b85c50',pts:['"I\'ve got the kids tonight — go lie down." Then do it. No updates.','Dim lights, lower noise, keep kids away from her space.','Water and medication ready without her asking.','Don\'t problem-solve. Don\'t coach. Just take the load off.']},
+  ]},
+  {id:'practice',lbl:'Daily Practice',blocks:[
+    {title:'Non-Negotiable Daily Three',color:'#c17f5a',pts:['One specific compliment or thank-you. "The way you handled William at dinner — that was patient." Not "you\'re great."','One act of service without being asked. Dishwasher, laundry, school bags — pick one, do it before she notices.','2-minute genuine check-in. "How are you, really?" — then just listen.']},
+    {title:'Weekly / Monthly / Quarterly',color:'#6b8f71',pts:['Nightly: Pray with her before bed. 30 seconds. Hold her hand. Out loud.','Weekly: One no-phone dinner.','Weekly (Sunday): Family Ops Meeting — you run it.','Bi-weekly: Date night — you plan it. Sitter, reservation, logistics talk banned.','Monthly: Marriage debrief — what\'s working / what\'s hard. You lead.','Monthly: Love language surprise — letter, lavender kit, chai day, or guilt-free morning off.','Quarterly: Overnight trip — you plan it. Even one night resets everything.']},
+  ]},
+  {id:'moments',lbl:'Key Moments',blocks:[
+    {title:'Morning — Set the Tone',color:'#c17f5a',pts:['How the morning goes sets her emotional temperature for the entire day.','Be physically present in the morning rush before disappearing into work.','Sundays: you lead the family out the door for church — up first, ready first, energy first.','A brief physical touch — hand on her back, quick kiss — before the chaos starts.']},
+    {title:"When She's Sharp — Absorb It",color:'#8a7b9e',pts:["When she's brittle, it almost never means what it looks like. Usually she's overwhelmed.",'Escalation is the worst move. Calm curiosity is the best.','"It seems like you\'re carrying a lot. What can I take off your plate?"','Do NOT: diagnose, moralize, or try to win the fairness argument in the moment.']},
+    {title:'End of Day — Close It Well',color:'#6b8f71',pts:['The last 30 minutes of the day are disproportionately important. She lies down with this.','Pray with her before sleep — 30 seconds changes the climate.','Physical touch: back rub, shoulder massage, just holding her — no agenda.','Don\'t let the day end in tension if one kind word can close the loop.']},
+    {title:'High-Stakes Dates',color:'#c17f5a',pts:['Anniversary · July 14 — plan it weeks in advance.','Her Birthday · May 20 (born 5/20/1985) — make her feel celebrated, not managed.','Mother\'s Day — this day should feel like she matters deeply.','Random Tuesdays — flowers, a note, a chai. No reason needed. These are the ones she remembers most.']},
+  ]},
+  {id:'words',lbl:'Words That Land',blocks:[
+    {title:'Say These — Mean Them',color:'#6b8f71',pts:['"I see what you carry. I\'m not taking it for granted."','"You\'re an incredible mom. I love watching you with our kids."','"I\'ve got tonight. Go decompress — you\'ve earned it."','"I want us to work on this together. I\'m not going anywhere."','"I fell for you the first time I saw you. That hasn\'t changed."','"You are an amazing mom. You\'re my best friend." — from your 2020 messages to her']},
+    {title:'Patterns That Close Her Down',color:'#b85c50',pts:['Comparing her to other moms or wives','Diagnosing her ("you\'re overreacting") — shuts down emotional safety immediately','Long repair texts that over-explain — overwhelming, not reassuring','"I\'m the one bringing home a paycheck" — she hears: your work doesn\'t count']},
+    {title:'Repair Phrases',color:'#8a7b9e',pts:['"This got messy. I don\'t want to fight. I love you and I need a reset."','"I came in too hard. That wasn\'t fair to you."','"I hear you. I\'m not trying to win — I\'m trying to understand."','"I don\'t want to leave it here."']},
+  ]},
+  {id:'rebuild',lbl:'Rebuilding',blocks:[
+    {title:'What She Needs to Believe',color:'#c17f5a',pts:['That you see her — not just what she does, but who she is.','That you\'re not going to keep hurting her. Safety is rebuilt through consistency, not declarations.','That it\'s safe to be a mess around you.','That she matters to you more than being right.']},
+    {title:'The Posture of Repair',color:'#6b8f71',pts:['Lead with curiosity, not defensiveness.','Repair quickly. "I don\'t want to leave it here." Say it, mean it.','"I know this has happened too many times. I want to change that."','Small, consistent gestures rebuild trust faster than grand gestures.']},
+    {title:'On Perimenopause',color:'#8a7b9e',pts:['Her emotional responses are amplified, not manufactured. The feelings are real.','Don\'t make her feel broken or dramatic. This is a season with a physiological basis.','"I know this time is hard on your body. I\'m not going anywhere. How can I help?"','Learn what she\'s experiencing — don\'t leave her to educate you alone.']},
+  ]},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+function loadState(){
+  // Prefer state embedded in the file (set by saveFile())
+  if(typeof SAVED_STATE!=='undefined'&&SAVED_STATE&&Object.keys(SAVED_STATE).length){return SAVED_STATE;}
+  try{
+    var raw=storage.get('amy_v2');
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {};
+}
+var S=loadState();
+if(!S.habits)   S.habits={};
+if(!S.notes)    S.notes={};
+if(!S.dreams)   S.dreams={todo:[],travel:[],projects:[],growth:[]};
+if(!S.profile)  S.profile=[];
+if(!S.intimacy) S.intimacy=[];
+if(!S.council)  S.council=[];
+
+var _toastTimer=null;
+function save(){
+  try{ storage.set('amy_v2',JSON.stringify(S)); }catch(e){}
+  var t=document.getElementById('save-toast');
+  if(t){t.style.display='block';t.style.opacity='1';clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.style.display='none';},400);},1200);}
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function todayKey(){ return new Date().toISOString().split('T')[0]; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+function g(id){ return document.getElementById(id); }
+function dayScore(d){ if(!d)return 0; return CORE_IDS.filter(function(id){return d[id];}).length; }
+function coreTotal(){ return CORE_IDS.length; }
+function streak(){
+  var today=todayKey(), n=0;
+  var cur=new Date(today+'T12:00:00');
+  for(var i=0;i<60;i++){
+    var k=cur.toISOString().split('T')[0];
+    if(!S.habits[k])break;
+    if(dayScore(S.habits[k])>=Math.floor(coreTotal()*.6)){n++;cur.setDate(cur.getDate()-1);}
+    else break;
+  }
+  return n;
+}
+function fmtDate(s){
+  var d=new Date(s+'T12:00:00');
+  return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+}
+function mdHTML(txt){
+  return txt.split('\n').filter(function(l){return l.trim();}).map(function(line){
+    var p=line.split(/(\*\*[^*]+\*\*)/g).map(function(x){
+      return x.startsWith('**')&&x.endsWith('**')?'<strong>'+x.slice(2,-2)+'</strong>':x;
+    }).join('');
+    return '<p>'+p+'</p>';
+  }).join('');
+}
+function pill(lbl,active,color,onclick){
+  var style=active?'border-color:'+color+';background:'+color+'18;color:'+color:'';
+  return '<button class="pill'+(active?' on':'')+'" style="'+style+'" onclick="'+onclick+'">'+lbl+'</button>';
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+var curTab='today';
+function go(tab){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b,i){
+    b.classList.toggle('active',['today','history','dreams','profile','intimacy','council','guide'][i]===tab);
+  });
+  g('pg-'+tab).classList.add('active');
+  curTab=tab;
+  var fns={today:renderToday,history:renderHistory,dreams:renderDreams,profile:renderProfile,intimacy:renderIntimacy,council:renderCouncil,guide:renderGuide};
+  if(fns[tab])fns[tab]();
+}
+
+// ── HEADER ────────────────────────────────────────────────────────────────────
+function renderHeader(){
+  var s=streak(), sc=dayScore(S.habits[todayKey()]), t=coreTotal();
+  g('hdr-meta').innerHTML='Streak: <strong style="color:var(--amber)">'+s+' day'+(s!==1?'s':'')+'</strong> &nbsp;·&nbsp; Today: '+sc+'/'+t;
+}
+
+// ── TODAY ─────────────────────────────────────────────────────────────────────
+function renderToday(){
+  var today=todayKey();
+  var checks=S.habits[today]||{};
+  var sc=dayScore(checks), tot=coreTotal(), pct=Math.round(sc/tot*100);
+
+  g('date-lbl').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  g('pct-n').textContent=pct+'%';
+  g('pct-l').textContent=sc+' of '+tot+' habits done';
+  g('main-bar').style.width=pct+'%';
+
+  // mini bars
+  var html='';
+  for(var i=6;i>=0;i--){
+    var d=new Date(); d.setDate(d.getDate()-i);
+    var k=d.toISOString().split('T')[0];
+    var isT=(k===today);
+    var s2=isT?sc:dayScore(S.habits[k]);
+    var h=Math.max(4,Math.round(s2/tot*28));
+    var bg=s2>=Math.floor(tot*.8)?'#6b8f71':s2>=Math.floor(tot*.5)?'#c17f5a':s2>0?'#d4a882':'rgba(44,33,24,.1)';
+    var lbl=isT?'•':d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,1);
+    html+='<div class="mbc'+(isT?' today':'')+'"><div class="mbw"><div class="mbf" style="height:'+h+'px;background:'+bg+'"></div></div><div class="mbl">'+lbl+'</div></div>';
+  }
+  g('mini-bars').innerHTML=html;
+
+  // habits
+  html='';
+  HABIT_SECS.forEach(function(sec){
+    html+='<div class="sec-grp"><div class="sec-hdr"><span class="sec-icon" style="color:'+sec.color+'">'+sec.icon+'</span><span class="sec-name" style="color:'+sec.color+'">'+sec.lbl+'</span>'+(sec.opt?'<span class="sec-opt">(if there was conflict today)</span>':'')+'</div>';
+    HABITS[sec.id].forEach(function(h){
+      var done=!!checks[h.id];
+      html+='<div class="habit'+(done?' done':'')+'" onclick="toggleHabit(\''+h.id+'\')"><div class="chk'+(done?' done':'')+'"><span class="chk-mark">'+(done?'✓':'')+'</span></div><div class="hab-lbl'+(done?' done':'')+'">'+h.lbl+'</div></div>';
+    });
+    html+='</div>';
+  });
+  g('habit-secs').innerHTML=html;
+  g('today-note').value=S.notes[today]||'';
+  renderHeader();
+}
+
+function toggleHabit(id){
+  var t=todayKey();
+  if(!S.habits[t])S.habits[t]={};
+  S.habits[t][id]=!S.habits[t][id];
+  save(); renderToday();
+}
+function saveNote(v){ S.notes[todayKey()]=v; save(); }
+
+// ── HISTORY ───────────────────────────────────────────────────────────────────
+function renderHistory(){
+  var today=todayKey(), tot=coreTotal(), html='', any=false;
+  for(var i=0;i<30;i++){
+    var d=new Date(); d.setDate(d.getDate()-i);
+    var k=d.toISOString().split('T')[0];
+    var isT=(k===today);
+    if(!isT&&!S.habits[k])continue;
+    any=true;
+    var s2=isT?dayScore(S.habits[today]):dayScore(S.habits[k]);
+    var p=Math.round(s2/tot*100);
+    var bg=p>=80?'#6b8f71':p>=50?'#c17f5a':'#d4a882';
+    html+='<div class="hist-item"><div class="hist-date">'+(isT?'Today':fmtDate(k))+'</div><div class="hist-bar"><div class="hist-fill" style="width:'+p+'%;background:'+bg+'"></div></div><div class="hist-score">'+s2+'/'+tot+'</div></div>';
+  }
+  g('hist-list').innerHTML=any?html:'<div class="empty">No history yet. Start today.</div>';
+}
+
+// ── DREAMS ────────────────────────────────────────────────────────────────────
+var dreamCat='todo';
+function renderDreams(){
+  var html='';
+  DREAM_CATS.forEach(function(c){
+    html+=pill(c.icon+' '+c.lbl,dreamCat===c.id,c.color,'setDreamCat(\''+c.id+'\')');
+  });
+  g('dream-pills').innerHTML=html;
+  var cat=DREAM_CATS.find(function(c){return c.id===dreamCat;});
+  g('dream-txt').placeholder=cat.ph; g('dream-nt').placeholder=cat.nph;
+  g('dream-add-btn').style.background=cat.color;
+  g('travel-tag').style.display=dreamCat==='travel'?'block':'none';
+  var items=S.dreams[dreamCat]||[];
+  var open=items.filter(function(i){return !i.done;}), done=items.filter(function(i){return i.done;});
+  if(!items.length){g('dream-list').innerHTML='<div class="empty">Nothing here yet — what does she dream of?</div>';return;}
+  g('dream-list').innerHTML=open.concat(done).map(function(item){
+    return '<div class="item" style="opacity:'+(item.done?.6:1)+'"><button class="item-chk'+(item.done?' done':'')+'" style="'+(item.done?'background:'+cat.color+';border-color:'+cat.color+'':'')+'" onclick="toggleDream(\''+item.id+'\')">✓</button><div class="item-body"><div class="item-txt'+(item.done?' done':'')+'">'+item.text+'</div>'+(item.note?'<div class="item-nt">'+item.note+'</div>':'')+(item.tag?'<div class="item-tag" style="background:'+cat.color+'22;color:'+cat.color+'">'+item.tag+'</div>':'')+'</div><button class="del" onclick="delDream(\''+item.id+'\')">×</button></div>';
+  }).join('');
+}
+function setDreamCat(id){dreamCat=id;renderDreams();}
+function addDream(){
+  var txt=g('dream-txt').value.trim(); if(!txt)return;
+  S.dreams[dreamCat].unshift({id:uid(),text:txt,note:g('dream-nt').value.trim(),tag:dreamCat==='travel'?g('travel-tag').value:'',done:false,added:Date.now()});
+  g('dream-txt').value=''; g('dream-nt').value=''; g('travel-tag').value='';
+  save(); renderDreams();
+}
+function toggleDream(id){
+  var a=S.dreams[dreamCat],i=a.findIndex(function(x){return x.id===id;});
+  if(i>=0){a[i].done=!a[i].done;save();renderDreams();}
+}
+function delDream(id){S.dreams[dreamCat]=S.dreams[dreamCat].filter(function(x){return x.id!==id;});save();renderDreams();}
+
+// ── PROFILE ───────────────────────────────────────────────────────────────────
+var profFilter='all';
+function renderProfile(){
+  var html='';
+  [{id:'all',lbl:'All',color:'#2c2118'}].concat(PROF_DIMS).forEach(function(d){
+    var cnt=d.id==='all'?S.profile.length:S.profile.filter(function(e){return e.dim===d.id;}).length;
+    html+=pill(d.lbl+(cnt>0?' ('+cnt+')':''),profFilter===d.id,d.color,'setProfFilter(\''+d.id+'\')');
+  });
+  g('prof-pills').innerHTML=html;
+  var entries=profFilter==='all'?S.profile:S.profile.filter(function(e){return e.dim===profFilter;});
+  if(!entries.length){g('prof-list').innerHTML='<div class="empty">Start noticing her patterns — small observations compound.</div>';return;}
+  g('prof-list').innerHTML=entries.map(function(e){
+    var dim=PROF_DIMS.find(function(d){return d.id===e.dim;})||{color:'#ccc',lbl:''};
+    return '<div class="prof-entry" style="border-left:3px solid '+dim.color+'"><div style="flex:1"><div style="font-size:13px;color:var(--ink);line-height:1.5">'+e.text+'</div>'+(e.note?'<div style="font-family:\'DM Sans\',sans-serif;font-size:11px;color:var(--muted);font-style:italic;margin-top:2px">'+e.note+'</div>':'')+'<div class="dim-tag" style="background:'+dim.color+'22;color:'+dim.color+'">'+dim.lbl+'</div></div><button class="del" onclick="delProfile(\''+e.id+'\')">×</button></div>';
+  }).join('');
+}
+function setProfFilter(id){profFilter=id;renderProfile();}
+function addProfile(){
+  var txt=g('prof-txt').value.trim(); if(!txt)return;
+  S.profile.unshift({id:uid(),text:txt,note:g('prof-nt').value.trim(),dim:g('prof-dim').value,added:Date.now()});
+  g('prof-txt').value=''; g('prof-nt').value='';
+  save(); renderProfile();
+}
+function delProfile(id){S.profile=S.profile.filter(function(e){return e.id!==id;});save();renderProfile();}
+
+// ── INTIMACY ──────────────────────────────────────────────────────────────────
+var intDim='love', intFilter='all', intMode='free';
+function setIntMode(m){
+  intMode=m;
+  g('int-free-btn').className='pill'+(m==='free'?' on':'');
+  g('int-ai-btn').className='pill'+(m==='ai'?' on':'');
+  g('int-btn').textContent=m==='ai'?'Extract':'Add';
+}
+function renderIntimacy(){
+  var html='';
+  INT_DIMS.forEach(function(d){html+=pill(d.icon+' '+d.lbl,intDim===d.id,d.color,'setIntDim(\''+d.id+'\')');});
+  g('int-dim-pills').innerHTML=html;
+  var dim=INT_DIMS.find(function(d){return d.id===intDim;});
+  g('int-hint').textContent=dim?dim.hint:'';
+  html='';
+  [{id:'all',lbl:'All',color:'#2c2118'}].concat(INT_DIMS).forEach(function(d){
+    var cnt=d.id==='all'?S.intimacy.length:S.intimacy.filter(function(e){return e.dim===d.id;}).length;
+    html+=pill(d.lbl+(cnt>0?' ('+cnt+')':''),intFilter===d.id,d.color,'setIntFilter(\''+d.id+'\')');
+  });
+  g('int-filter-pills').innerHTML=html;
+  var entries=intFilter==='all'?S.intimacy:S.intimacy.filter(function(e){return e.dim===intFilter;});
+  if(!entries.length){g('int-list').innerHTML='<div class="empty">No observations yet. Start noticing — then record it here.</div>';return;}
+  g('int-list').innerHTML=entries.map(function(e){
+    var d=INT_DIMS.find(function(x){return x.id===e.dim;})||{color:'#ccc',lbl:'',icon:''};
+    var hasI=!!e.insight;
+    return '<div class="coll" style="border-left:3px solid '+d.color+'"><div class="coll-h" onclick="toggleColl(this)"><div style="flex:1"><div class="coll-meta" style="color:'+d.color+'">'+d.icon+' '+d.lbl+'</div><div class="coll-sit">'+e.obs+'</div>'+(e.note?'<div style="font-family:\'DM Sans\',sans-serif;font-size:11px;color:var(--muted);font-style:italic;margin-top:2px">'+e.note+'</div>':'')+'<div class="coll-date">'+new Date(e.added).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(hasI?' · tap for insight':'')+'</div></div><button class="del" onclick="event.stopPropagation();delIntimacy(\''+e.id+'\')">×</button></div>'+(hasI?'<div class="coll-body"><div class="md" style="padding-top:11px">'+mdHTML(e.insight)+'</div></div>':'')+'</div>';
+  }).join('');
+}
+function setIntDim(id){intDim=id;renderIntimacy();}
+function setIntFilter(id){intFilter=id;renderIntimacy();}
+function toggleColl(hdr){var b=hdr.nextElementSibling;if(b)b.classList.toggle('open');}
+function delIntimacy(id){S.intimacy=S.intimacy.filter(function(e){return e.id!==id;});save();renderIntimacy();}
+
+async function submitInt(){
+  var obs=g('int-obs').value.trim(); if(!obs)return;
+  var note=g('int-nt').value.trim();
+  if(intMode==='free'){
+    S.intimacy.unshift({id:uid(),dim:intDim,obs:obs,note:note,insight:'',added:Date.now()});
+    g('int-obs').value=''; g('int-nt').value=''; save(); renderIntimacy(); return;
+  }
+  var dim=INT_DIMS.find(function(d){return d.id===intDim;})||{lbl:intDim};
+  var btn=g('int-btn'); btn.textContent='…'; btn.disabled=true;
+  var se=g('int-stream'); se.style.display='block';
+  se.innerHTML='<div class="thinking">Drawing out what this reveals…<span class="cur"></span></div>';
+  var sys='You are helping Ed build deep relational intelligence about his wife Amy.\n\nStructure your response:\n**What This Reveals** — what the observation tells us\n**The Pattern** — how this connects to a broader trait or need\n**What It Means for Ed** — one practical implication\n\nEnd with a one-sentence pocket insight. Tight. No filler.';
+  var usr='Dimension: '+dim.lbl+'\n\nObservation: '+obs+(note?'\n\nContext: '+note:'');
+  var full='';
+  try{
+    var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,stream:true,system:sys,messages:[{role:'user',content:usr}]})});
+    var reader=res.body.getReader(),dec=new TextDecoder();
+    while(true){var r=await reader.read();if(r.done)break;for(var line of dec.decode(r.value).split('\n')){if(line.startsWith('data:')){try{var dd=JSON.parse(line.slice(5).trim());if(dd.type==='content_block_delta'&&dd.delta?.text){full+=dd.delta.text;se.innerHTML='<div class="md">'+mdHTML(full)+'</div><span class="cur"></span>';}}catch(e){}}}}
+    S.intimacy.unshift({id:uid(),dim:intDim,obs:obs,note:note,insight:full,added:Date.now()});
+    g('int-obs').value=''; g('int-nt').value=''; save();
+  }catch(e){se.innerHTML='<div class="thinking">Something went wrong — check your connection.</div>';}
+  btn.textContent='Extract'; btn.disabled=false;
+  setTimeout(function(){se.style.display='none';se.innerHTML='';renderIntimacy();},1200);
+}
+
+// ── COUNCIL ───────────────────────────────────────────────────────────────────
+var councilType='conflict';
+function renderCouncil(){
+  var html='';
+  COUNCIL_TYPES.forEach(function(t){html+=pill(t.lbl,councilType===t.id,t.color,'setCouncilType(\''+t.id+'\')');});
+  g('council-type-pills').innerHTML=html;
+  if(!S.council.length){g('council-list').innerHTML='<div class="empty">No sessions yet. Bring a situation when you need a clear read.</div>';return;}
+  g('council-list').innerHTML='<div style="font-family:\'DM Sans\',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;">Past Sessions</div>'+
+    S.council.map(function(s){
+      var t=COUNCIL_TYPES.find(function(x){return x.id===s.type;})||{color:'#7b68c8',lbl:'Council'};
+      return '<div class="coll" style="border-left:3px solid '+t.color+'"><div class="coll-h" onclick="toggleColl(this)"><div style="flex:1"><div class="coll-meta" style="color:'+t.color+'">'+t.lbl+'</div><div class="coll-sit">'+s.sit+'</div><div class="coll-date">'+new Date(s.added).toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</div></div><span style="font-family:\'DM Sans\',sans-serif;font-size:10px;color:var(--muted);margin-right:3px">▼</span><button class="del" onclick="event.stopPropagation();delCouncil(\''+s.id+'\')">×</button></div><div class="coll-body"><div class="md" style="padding-top:11px">'+mdHTML(s.response)+'</div></div></div>';
+    }).join('');
+}
+function setCouncilType(id){councilType=id;renderCouncil();}
+function delCouncil(id){S.council=S.council.filter(function(s){return s.id!==id;});save();renderCouncil();}
+
+async function submitCouncil(){
+  var sit=g('council-sit').value.trim(); if(!sit)return;
+  var btn=g('council-btn'); btn.textContent='…'; btn.disabled=true;
+  var se=g('council-stream'); se.style.display='block';
+  se.innerHTML='<div class="thinking">Reading the situation…<span class="cur"></span></div>';
+  var t=COUNCIL_TYPES.find(function(x){return x.id===councilType;})||{lbl:councilType};
+  var sys='You are a direct, practical marriage coach. The user is Ed — a husband who wants to lead well and help his wife Amy flourish.\n\nBe direct. Represent Amy\'s perspective fairly. No filler.\n\nFormat with bold headers:\n**The Situation**\n**Her Side**\n**Your Side**\n**The Real Issue**\n**Next Move** — 1-2 specific, actionable steps';
+  var full='';
+  try{
+    var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:900,stream:true,system:sys,messages:[{role:'user',content:'['+t.lbl+']\n\n'+sit}]})});
+    var reader=res.body.getReader(),dec=new TextDecoder();
+    while(true){var r=await reader.read();if(r.done)break;for(var line of dec.decode(r.value).split('\n')){if(line.startsWith('data:')){try{var dd=JSON.parse(line.slice(5).trim());if(dd.type==='content_block_delta'&&dd.delta?.text){full+=dd.delta.text;se.innerHTML='<div class="md">'+mdHTML(full)+'</div><span class="cur"></span>';}}catch(e){}}}}
+    S.council.unshift({id:uid(),type:councilType,sit:sit,response:full,added:Date.now()});
+    g('council-sit').value=''; save();
+  }catch(e){se.innerHTML='<div class="thinking">Something went wrong — check your connection.</div>';}
+  btn.textContent='Bring it'; btn.disabled=false;
+  setTimeout(function(){se.style.display='none';se.innerHTML='';renderCouncil();},1200);
+}
+
+// ── GUIDE ─────────────────────────────────────────────────────────────────────
+var guideSec='languages';
+function renderGuide(){
+  var html='';
+  GUIDE.forEach(function(s){html+=pill(s.lbl,guideSec===s.id,'#5a6fa3','setGuideSec(\''+s.id+'\')');});
+  g('guide-pills').innerHTML=html;
+  var sec=GUIDE.find(function(s){return s.id===guideSec;});
+  if(!sec)return;
+  g('guide-content').innerHTML=sec.blocks.map(function(b){
+    return '<div class="card" style="border-left:3px solid '+b.color+'"><div class="card-title"><div class="card-dot" style="background:'+b.color+'"></div>'+b.title+'</div>'+b.pts.map(function(pt){return '<div class="pt"><div class="pt-dot" style="background:'+b.color+'"></div><div class="pt-txt">'+pt+'</div></div>';}).join('')+'</div>';
+  }).join('');
+}
+function setGuideSec(id){guideSec=id;renderGuide();}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+try{ renderToday(); }catch(e){ g('hdr-meta').textContent='Tap any tab to get started'; }
+</script>
+</body>
+</html>
